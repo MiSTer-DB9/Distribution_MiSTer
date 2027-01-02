@@ -1,0 +1,85 @@
+<!--          FPGA arcade hardware by Jotego
+
+              This core is available for hardware compatible with MiST and MiSTer
+              Other FPGA systems may be supported by the time you read this.
+              This work is not mantained by the MiSTer project. Please contact the
+              core author for issues and updates.
+
+              (c) Jose Tejada, 2026. Please support this research
+              Patreon: https://patreon.com/jotego
+
+              The author does not endorse or participate in illegal distribution
+              of copyrighted material. This work can be used with compatible
+              software. This software can be homebrew projects or legally
+              obtained memory dumps of compatible games.
+
+              This file license is GNU GPLv2.
+              You can read the whole license file in
+              https://opensource.org/licenses/gpl-2.0.php
+
+-->
+
+<misterromdescription>
+    <about author="jotego" webpage="https://patreon.com/jotego" twitter="@topapate" source="https://jotego/jtcores"/>
+    <rotation>vertical (ccw)</rotation>
+    <name>Argus</name>
+    <setname>argus</setname>
+    <mameversion>0282</mameversion>
+    <year>1986</year>
+    <manufacturer>NMK (Jaleco license)</manufacturer>
+    <players>2</players>
+    <rbf>jtargus</rbf>
+    <joystick>8</joystick>
+    <region>World</region>
+    <rom index="0" zip="argus.zip" md5="None" asm_md5="901da13ed3e61c409a193611dc23db71">
+        <!-- maincpu - starts at 0x0 - length 0x20000 (17 bits) -->
+        <part name="ag_02.bin" crc="278a3f3d"/>
+        <part name="ag_03.bin" crc="3a7f3bfa"/>
+        <part name="ag_04.bin" crc="76adc9f6"/>
+        <part name="ag_05.bin" crc="f76692d6"/>
+        <!-- audiocpu - starts at 0x20000 - length 0x4000 (14 bits) -->
+        <part name="ag_01.bin" crc="769e3f57"/>
+        <!-- gfx4 - starts at 0x24000 - length 0x4000 (14 bits) -->
+        <part name="ag_10.bin" crc="2de696c4"/>
+        <!-- JTFRAME_BA1_START -->
+        <!-- vrom1 - starts at 0x28000 - length 0x8000 (15 bits) -->
+        <part name="ag_15.bin" crc="99834c1b"/>
+        <!-- vrom2 - starts at 0x30000 - length 0x8000 (15 bits) -->
+        <part name="ag_16.bin" crc="39a51714"/>
+        <!-- JTFRAME_BA2_START -->
+        <!-- gfx2 - starts at 0x38000 - length 0x20000 (17 bits) -->
+        <part name="ag_13.bin" crc="20274268"/>
+        <part name="ag_14.bin" crc="ceb8860b"/>
+        <part name="ag_11.bin" crc="99ce8556"/>
+        <part name="ag_12.bin" crc="e0e5377c"/>
+        <!-- gfx3 - starts at 0x58000 - length 0x8000 (15 bits) -->
+        <part name="ag_17.bin" crc="0f12d09b"/>
+        <!-- JTFRAME_BA3_START -->
+        <!-- gfx1 - starts at 0x60000 - length 0x20000 (17 bits) -->
+        <part name="ag_09.bin" crc="6dbc1c58"/>
+        <part name="ag_08.bin" crc="ce6e987e"/>
+        <part name="ag_07.bin" crc="bbb9638d"/>
+        <part name="ag_06.bin" crc="655b48f8"/>
+        <!-- Total 0x80000 bytes - 512 kBytes -->
+    </rom>
+    <rom index="17" zip="jtbeta.zip" md5="None" asm_md5="7ecc1117032b37ba8a571c5a05db418c">
+        <part name="beta.bin" crc="3df60dfd"/>
+    </rom>
+    <!-- Vertical screen. Orientation reversed. -->
+    <rom index="1">
+        <part>05 3A</part>
+    </rom>
+    <switches page_id="1" page_name="Switches" base="16" default="cf,ff">
+        <DSW1/>
+        <dip name="Flip Screen" bits="0" ids="On,Off"/>
+        <dip name="Difficulty" bits="1,2" ids="Difficult,Medium Difficult,Easy,Normal"/>
+        <dip name="Free Play" bits="3" ids="On,Off"/>
+        <dip name="Cabinet" bits="4" ids="Upright,Cocktail"/>
+        <dip name="Demo Sounds" bits="5" ids="On,Off"/>
+        <dip name="Lives" bits="6,7" ids="5,4,2,3"/>
+        <DSW2/>
+        <dip name="Coin B" bits="10,12" ids="5/1,4/1,3/1,2/1,1/4,1/3,1/2,1/1"/>
+        <dip name="Coin A" bits="13,15" ids="5/1,4/1,3/1,2/1,1/4,1/3,1/2,1/1"/>
+    </switches>
+    <buttons names="Shoot,Bomb,Start,Coin,Core credits,Test,Service" default="A,B,Start,Select,L2,R2,L3" count="2"/>
+</misterromdescription>
